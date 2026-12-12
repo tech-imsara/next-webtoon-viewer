@@ -1,0 +1,88 @@
+import type { Series } from "./types";
+
+export const seriesList: Series[] = [
+  {
+    id: "dawn-contract",
+    slug: "dawn-contract",
+    title: {
+      ko: "새벽의 계약",
+      en: "The Dawn Contract",
+      ja: "夜明けの契約",
+    },
+    author: "김서린",
+    genre: "romance",
+    status: "ongoing",
+    synopsis: {
+      ko: "계약 연애가 끝나는 날, 두 사람은 서로의 기억을 지우기로 했다. 서울의 새벽을 배경으로, 잊힌 약속 하나가 다시 시작된다.",
+      en: "On the last night of their contract romance, the two agree to erase each other from memory. Against Seoul's dawn, one forgotten promise starts over.",
+      ja: "契約恋愛が終わる日、二人は互いの記憶を消すことにした。ソウルの夜明けを舞台に、忘れられた約束がもう一度動き出す。",
+    },
+    updateDay: { ko: "매주 목요일", en: "Every Thursday", ja: "毎週木曜日" },
+    rating: 9.6,
+    views: 1284930,
+    tags: ["계약연애", "기억", "서울", "감성"],
+    theme: {
+      from: "#1b2340",
+      to: "#7a2f45",
+      ink: "#0b0d16",
+      accent: "#ff5c72",
+    },
+    coverScene: { kind: "rooftop-dusk", figures: "both" },
+  },
+  {
+    id: "afterwork-dungeon",
+    slug: "afterwork-dungeon",
+    title: {
+      ko: "퇴근 후 던전",
+      en: "Dungeon After Work",
+      ja: "退勤後のダンジョン",
+    },
+    author: "정해원",
+    genre: "action",
+    status: "ongoing",
+    synopsis: {
+      ko: "15년 차 개발자 서준. 퇴근 버튼을 누르는 순간, 그는 매일 밤 같은 던전 1층에 떨어진다. 야근은 던전에서도 계속된다.",
+      en: "Jun, a developer of fifteen years, hits clock-out and drops into the same dungeon floor every night. Overtime follows him there.",
+      ja: "開発者15年目のジュン。退勤ボタンを押した瞬間、毎晩同じダンジョン1階に落ちる。残業はダンジョンでも続く。",
+    },
+    updateDay: { ko: "매주 토요일", en: "Every Saturday", ja: "毎週土曜日" },
+    rating: 9.2,
+    views: 742100,
+    tags: ["개발자", "던전", "코미디", "야근"],
+    theme: {
+      from: "#0d2a2f",
+      to: "#1f6b62",
+      ink: "#07100f",
+      accent: "#63d7bd",
+    },
+    coverScene: { kind: "dungeon-gate", figure: "hero" },
+  },
+  {
+    id: "summer-afterimage",
+    slug: "summer-afterimage",
+    title: {
+      ko: "여름의 잔상",
+      en: "Afterimage of Summer",
+      ja: "夏の残像",
+    },
+    author: "윤하",
+    genre: "youth",
+    status: "completed",
+    synopsis: {
+      ko: "폐교를 앞둔 바다 마을의 학교. 서로 다른 시간을 사는 두 사람이 마지막 여름을 함께 건넌다.",
+      en: "A seaside school about to close. Two people living in different times cross one last summer together.",
+      ja: "廃校を控えた海辺の町の学校。違う時間を生きる二人が、最後の夏を一緒に渡る。",
+    },
+    updateDay: { ko: "완결", en: "Completed", ja: "完結" },
+    rating: 9.4,
+    views: 512880,
+    tags: ["청춘", "바다", "첫사랑", "완결"],
+    theme: {
+      from: "#2b2140",
+      to: "#b45a49",
+      ink: "#100c18",
+      accent: "#ffb26b",
+    },
+    coverScene: { kind: "beach-dusk", figures: "both" },
+  },
+];
