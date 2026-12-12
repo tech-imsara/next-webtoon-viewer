@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f6f4ef;
+  --color-paper-dim: #ebe7de;
+  --color-paper-line: #ded8cb;
+
+  --color-ink-950: #0a0c11;
+  --color-ink-900: #10131a;
+  --color-ink-800: #171b24;
+  --color-ink-700: #222836;
+  --color-ink-600: #333b4d;
+  --color-ink-500: #5a6274;
+  --color-ink-400: #8b92a1;
+  --color-ink-300: #b3b9c6;
+
+  --color-accent: #ff3b5c;
+  --color-accent-strong: #e02345;
+  --color-accent-soft: #ffe4e8;
+  --color-gold: #f3c454;
+  --color-gold-deep: #c9971f;
+  --color-mint: #63d7bd;
+
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto,
+    sans-serif;
+  --font-display:
+    "Pretendard Variable", Pretendard, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Noto Sans KR", Georgia, serif;
+
+  --shadow-panel: 0 24px 60px -32px rgb(10 12 17 / 0.55);
+  --shadow-card: 0 18px 40px -28px rgb(10 12 17 / 0.45);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01" on;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 28%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skeleton {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-paper-dim) 20%,
+      color-mix(in srgb, var(--color-paper-dim) 55%, white) 40%,
+      var(--color-paper-dim) 60%
+    );
+    background-size: 220% 100%;
+    animation: skeleton-sweep 1.6s ease-in-out infinite;
+  }
+
+  .skeleton-dark {
+    background-image: linear-gradient(
+      100deg,
+      #1b202b 20%,
+      #262d3b 40%,
+      #1b202b 60%
+    );
+    background-size: 220% 100%;
+    animation: skeleton-sweep 1.6s ease-in-out infinite;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+
+  .animate-rise {
+    animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-hud {
+    animation: hud-slide 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-pop {
+    animation: pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Webtoon speech bubbles ------------------------------------------------ */
+
+.speech {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  background: #fdfcf9;
+  color: #14161d;
+  border-radius: 18px;
+  padding: 0.55rem 0.85rem;
+  font-size: clamp(0.72rem, 1.55vw, 0.98rem);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  box-shadow:
+    0 2px 0 rgb(0 0 0 / 0.18),
+    0 10px 24px -14px rgb(0 0 0 / 0.6);
+  word-break: keep-all;
+}
+
+.speech::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  width: 16px;
+  height: 16px;
+  background: inherit;
+  transform: rotate(45deg);
+  border-radius: 0 0 4px 0;
+}
+.speech[data-tail="left"]::after {
+  left: 22px;
+}
+.speech[data-tail="right"]::after {
+  right: 22px;
+  border-radius: 0 0 0 4px;
+}
+.speech[data-tail="none"]::after {
+  display: none;
+}
+
+.speech-shout {
+  border-radius: 22px;
+  border: 2px solid #14161d;
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 0.75);
+  font-weight: 800;
+}
+
+.speech-thought {
+  background: #eef1f8;
+  border: 1.5px dashed #5b6376;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.speech-thought::after {
+  display: none;
+}
+
+.speech-whisper {
+  background: rgb(253 252 249 / 0.86);
+  font-weight: 500;
+  font-size: clamp(0.66rem, 1.35vw, 0.86rem);
+  padding: 0.3rem 0.6rem;
+  border-radius: 10px;
+}
+.speech-whisper::after {
+  display: none;
+}
+
+.narration {
+  display: inline-block;
+  background: rgb(10 12 17 / 0.72);
+  color: #f6f4ef;
+  border-left: 3px solid var(--color-accent);
+  padding: 0.42rem 0.7rem;
+  font-size: clamp(0.66rem, 1.35vw, 0.84rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(3px);
+  word-break: keep-all;
+}
+
+/* Reader progress ------------------------------------------------------- */
+
+.reader-progress {
+  background: linear-gradient(90deg, var(--color-accent), #ff8a5c);
+  transition: width 120ms linear;
+}
+
+.coin-glyph {
+  background: radial-gradient(circle at 32% 28%, #ffe9a8, var(--color-gold) 42%, var(--color-gold-deep));
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.35);
+}
+
+@keyframes skeleton-sweep {
+  0% {
+    background-position: 160% 0;
+  }
+  100% {
+    background-position: -60% 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hud-slide {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hud-from, -12px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
